@@ -163,5 +163,23 @@ async def pregunta(ctx, *, duda=None):
     respuestas = ["Anótalo pa, totalmente seguro. 👌", "Mis fuentes dicen que sí, la verdad. 😎", "No cuentes con ello, carnal... 💀", "La neta, definitivamente NO. ❌"]
     await ctx.send(f'🔮 **Tu duda:** {duda}\n✨ **La bola mística dice:** {random.choice(respuestas)}')
 
+from flask import Flask
+import threading
+
+app = Flask('')
+
+@app.route('/')
+def home():
+    return "¡Bot en línea!"
+
+def run():
+    app.run(host='0.0.0.0', port=8080)
+
+def keep_alive():
+    t = threading.Thread(target=run)
+    t.start()
+
+keep_alive()
+
 import os
 bot.run(os.environ.get('DISCORD_TOKEN'))
